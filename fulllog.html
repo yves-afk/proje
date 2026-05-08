@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial;
+            background: bisque;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .login-box {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px gray;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid gray;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: blue;
+            outline: none;
+            box-shadow: 0 0 5px blue;
+        }
+
+        input:valid {
+            border-color: green;
+        }
+
+        input:invalid {
+            border-color: red;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: darkblue;
+        }
+
+        .success {
+            color: green;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+
+    <script>
+        function handleLogin(event) {
+            event.preventDefault(); // stop page reload
+
+            document.getElementById("successMsg").style.display = "block";
+        }
+    </script>
+</head>
+
+<body>
+
+<div class="login-box">
+    <h2>Login</h2>
+
+    <form onsubmit="handleLogin(event)" method="POST" action="#">
+
+        <!-- USERNAME -->
+        <input 
+            type="text" 
+            placeholder="Enter Username"
+            required
+            pattern="[A-Za-z0-9]{3,}"
+            title="At least 3 characters"
+        >
+
+        <!-- EMAIL -->
+        <input 
+            type="email" 
+            placeholder="Enter Email"
+            required
+        >
+
+        <!-- PHONE -->
+        <input 
+            type="tel" 
+            placeholder="Enter Mobile Number (07XXXXXXXX)"
+            required
+            pattern="07[0-9]{8}"
+        >
+
+        <!-- PASSWORD -->
+        <input 
+            type="password" 
+            placeholder="Enter Password"
+            required
+            minlength="4"
+        >
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <p id="successMsg" class="success">✅ Login submitted successfully!</p>
+</div>
+
+</body>
+</html>

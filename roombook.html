@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hotel Booking</title>
+
+<style> 
+        header a {
+            color: white;
+            text-decoration: none;
+            margin: 10px 15px;
+            font-weight: bold;}
+            
+        header {
+            background: blue;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+
+
+body{
+background:beige;
+font-family:Arial;
+margin:0;
+}
+
+
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+padding:15px;
+}
+
+.card{
+width:250px;
+background:white;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+overflow:hidden;
+text-align:center;
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.price{
+font-weight:bold;
+margin:10px;
+color:blue;
+}
+
+.btn{
+width:100%;
+padding:10px;
+border:none;
+background:blue;
+color:white;
+cursor:pointer;
+}
+
+.btn:hover{
+background:blue;
+}
+
+footer{
+background:blue;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:20px;
+}
+
+</style>
+
+<script>
+
+function book(room){
+
+alert("Booking Successful: " + room);
+
+}
+</script>
+</head>
+<body>
+     <header>
+    <a href="roombook.html">Rooms</a>
+    <a href="product.html">Products</a>
+    <a href="services.html">Services</a>
+    <a href="contact us.html">Contact</a>
+    <a href="aboutus.html">About</a>
+    <a href="login.html">log in</a>
+
+</header>
+<div style="width:90%;margin:auto;background:white:15px;">
+<h2 style="text-align:center;">Login & Book Room</h2>
+<input type="text" id="username" placeholder="Username">
+<input type="email" id="email" placeholder="Email">
+<input type="date" id="checkin">
+<select id="roomtype">
+<option value="">Select Room Type</option>
+<option>Single Room</option>
+<option>Double Room</option>
+<option>VIP Room</option>
+
+</select>
+</div>
+<div class="container">
+
+<div class="card">
+<img src="a1.jpg">
+<p class="price">2000 FRW</p>
+<button class="btn" onclick="book('Room 1')">Book Now</button>
+</div>
+
+<div class="card">
+<img src="a2.jpg">
+<p class="price">2000 FRW</p>
+<button class="btn" onclick="book('Room 2')">Book Now</button>
+</div>
+
+<div class="card">
+<img src="a3.jpg">
+<p class="price">3000 FRW</p>
+<button class="btn" onclick="book('Room 3')">Book Now</button>
+</div>
+
+<div class="card">
+<img src="a4.jpg">
+<p class="price">1500 FRW</p>
+<button class="btn" onclick="book('Room 4')">Book Now</button>
+</div>
+
+<div class="card">
+<img src="a5.jpg">
+<p class="price">3000 FRW</p>
+<button class="btn" onclick="book('Room 5')">Book Now</button>
+</div>
+
+<div class="card">
+<img src="a6.jpg">
+<p class="price">20000 FRW</p>
+<button class="btn" onclick="book('Room 6')">Book Now</button>
+</div>
+
+<div class="card">
+<img src="a7.jpg">
+<p class="price">20000 FRW</p>
+<button class="btn" onclick="book('Room 7')">Book Now</button>
+</div>
+
+<div class="card">
+<img src="a8.jpg">
+<p class="price">2000 FRW</p>
+<button class="btn" onclick="book('Room 8')">Book Now</button>
+</div>
+
+</div>
+
+<footer>
+King Fisher Hotel © 2026
+</footer>
+
+</body>
+</html>

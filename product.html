@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Shopping System</title>
+
+<style>
+     header {
+            background: blue;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;}
+            
+        header a {
+            color: white;
+            text-decoration: none;
+            margin: 10px 15px;
+            font-weight: bold;}
+
+body{
+font-family:Arial;
+background:beige;
+margin:0;
+}
+
+h1{
+background:blue;
+color:white;
+text-align:center;
+padding:0px;
+margin:0;
+}
+
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+padding:15px;
+}
+
+.card{
+width:200px;
+background:white;
+padding:10px;
+border-radius:10px;
+box-shadow:0 0 5px gray;
+text-align:center;
+}
+
+.card img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:10px;
+}
+
+button{
+width:100%;
+padding:8px;
+border:none;
+background:blue;
+color:white;
+cursor:pointer;
+border-radius:5px;
+margin-top:5px;
+}
+
+.cart, .history{
+width:90%;
+margin:auto;
+background:white;
+padding:10px;
+margin-top:20px;
+border-radius:10px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:blue;
+color:white;
+padding:8px;
+}
+
+td{
+border:1px solid gray;
+padding:8px;
+text-align:center;
+}
+
+.total{
+font-weight:bold;
+font-size:18px;
+}
+
+.pay{
+background:blue;
+margin-top:10px;
+}
+
+.delete{
+background:red;
+color:white;
+border:none;
+padding:5px;
+cursor:pointer;
+}
+
+input,select{
+width:100%;
+padding:8px;
+margin-top:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+     <nav><header>
+    <a href="roombook.html">Rooms</a>
+    <a href="product.html">Products</a>
+    <a href="services.html">Services</a>
+    <a href="contact us.html">Contact</a>
+    <a href="aboutus.html">About</a>
+    <a href="login.html">log in</a>
+</header></nav>
+
+<h1>PRODUCT AND PAYMENT</h1>
+
+<div class="container">
+
+<div class="card">
+<img src="d3.jpg">
+<p>2000 FRW</p>
+<button onclick="add('Product 1',2000)">Add</button>
+</div>
+
+<div class="card">
+<img src="d4.jpg">
+<p>3000 FRW</p>
+<button onclick="add('Product 2',3000)">Add</button>
+</div>
+
+<div class="card">
+<img src="d2.jpg">
+<p>4000 FRW</p>
+<button onclick="add('Product 3',4000)">Add</button>
+</div>
+
+<div class="card">
+<img src="f1.jpg">
+<p>5000 FRW</p>
+<button onclick="add('Product 4',5000)">Add</button>
+</div>
+
+<div class="card">
+<img src="f2.jpg">
+<p>6000 FRW</p>
+<button onclick="add('Product 5',6000)">Add</button>
+</div>
+
+<div class="card">
+<img src="f3.jpg">
+<p>7000 FRW</p>
+<button onclick="add('Product 6',7000)">Add</button>
+</div>
+<div class="card">
+<img src="x.jpg">
+<p>4000FRW</p>
+<button onclick="add('Product 1',4000)">Add</button>
+</div>
+<div class="card">
+<img src="x2.jpg">
+<p>6000 FRW</p>
+<button onclick="add('Product 1',2000)">Add</button>
+</div>
+<div class="card">
+<img src="x1.jpg">
+<p>5000 FRW</p>
+<button onclick="add('Product 1',2000)">Add</button>
+</div>
+<div class="card">
+<img src="x3.jpg">
+<p>2000 FRW</p>
+<button onclick="add('Product 1',2000)">Add</button>
+</div>
+
+</div>
+<div class="cart">
+
+<h2>Your Cart</h2>
+
+<table>
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Action</th>
+</tr>
+
+<tbody id="cart"></tbody>
+
+</table>
+
+<p class="total">Total: <span id="total">0</span> FRW</p>
+
+<input id="name" placeholder="Customer Name">
+<select id="method">
+<option value="">Select Payment Method</option>
+<option>Card</option>
+<option>Mobile Money</option>
+</select>
+
+<button class="pay" onclick="pay()">PAY NOW</button>
+
+</div>
+
+<div class="history">
+
+<h2>Payment Records</h2>
+
+<table>
+<tr>
+<th>Name</th>
+<th>Product</th>
+<th>Total</th>
+<th>Method</th>
+</tr>
+
+<tbody id="history"></tbody>
+
+</table>
+
+</div>
+
+<script>
+
+let total=0;
+
+function add(name,price){
+
+let row=document.getElementById("cart").insertRow();
+
+row.insertCell(0).innerHTML=name;
+row.insertCell(1).innerHTML=price+" FRW";
+
+let btn=document.createElement("button");
+btn.innerHTML="Delete";
+btn.className="delete";
+
+btn.onclick=function(){
+total-=price;
+document.getElementById("total").innerHTML=total;
+row.remove();
+}
+
+row.insertCell(2).appendChild(btn);
+
+total+=price;
+document.getElementById("total").innerHTML=total;
+}
+
+function pay(){
+
+let name=document.getElementById("name").value;
+let method=document.getElementById("method").value;
+
+if(name==""||method==""){
+alert("Fill all fields");
+return;
+}
+
+let row=document.getElementById("history").insertRow();
+
+row.insertCell(0).innerHTML=name;
+row.insertCell(1).innerHTML="Multiple Products";
+row.insertCell(2).innerHTML=total+" FRW";
+row.insertCell(3).innerHTML=method;
+
+alert("Payment Successful ✔");
+
+document.getElementById("cart").innerHTML="";
+document.getElementById("total").innerHTML=0;
+total=0;
+}
+</script>
+</body>
+</html>

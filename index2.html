@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kingfisher Hotel</title>
+
+    <style>
+        
+        body{
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: beige;
+        }
+
+        
+        header {
+            background: blue;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            margin: 10px 15px;
+            font-weight: bold;
+        }
+
+        header a:hover{
+            text-decoration: underline;
+        }
+
+        
+        .logo{
+            position:absolute;
+    bottom:300px;
+    width:350px;
+    left:0px;
+        }
+    
+    
+        .section {
+            padding: 40px;
+            text-align: center;
+        }
+
+        
+        .card{
+            width: 250px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover{
+            transform: translateY(-5px);
+            box-shadow: 0px 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .card h3{
+            margin-bottom: 10px;
+            color: blue;
+        }
+
+        .card p{
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+    
+        .services, .rooms {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+    
+        .hero-img{
+            width: 90%;
+            max-width: 900px;
+            border-radius: 10px;
+        }
+
+    
+        button{
+            background: blue;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            margin: 10px;
+            border-radius: 5px;
+        }
+
+        button:hover{
+            background: darkblue;
+        }
+
+        
+        footer {
+            background: blue;
+            color: white;
+            text-align: center;
+            padding:0px;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="roombook.html">Rooms</a>
+    <a href="product.html">Products</a>
+    <a href="services.html">Services</a>
+    <a href="contact us.html">Contact</a>
+    <a href="aboutus.html">About</a>
+    <a href="login.html">log in</a>
+
+</header>
+
+<img src="logo.svg" class="logo">
+
+
+<div class="section">
+    <h2>KINGFISHER MANAGEMENT SYSTEM</h2>
+    <p>
+        Kingfisher Hotel is a modern and comfortable hotel located in Gicumbi, Rwanda. 
+    </p>
+
+    <img src="fatima.jpg" class="hero-img">
+</div>
+
+<div class="section">
+    <h2>Our Services</h2>
+
+    <div class="services">
+        <div class="card">Accommodation</div>
+        <div class="card">Restaurant</div>
+        <div class="card">Free Wi-Fi</div>
+        <div class="card">Parking</div>
+    </div>
+</div>
+
+<div class="section">
+    <h2>Rooms</h2>
+
+    <div class="rooms">
+
+        <div class="card">
+            <h3>Single Room</h3>
+            <p>For one person</p>
+            <p>Cheaper than double or deluxe rooms</p>
+            <p>Quiet and private</p>
+            <p>Easy to manage</p>
+        </div>
+
+        <div class="card">
+            <h3>Double Room</h3>
+            <p>For two people</p>
+            <p>Spacious and comfortable</p>
+            <p>Perfect for couples or friends</p>  
+            <p>More expensive than single rooms</p>
+            <p>Offers more amenities than single rooms</p>
+
+        </div>
+
+        <div class="card">
+            <h3>Deluxe Room</h3>
+            <p>Luxury experience with modern comfort</p>
+            <p>Spacious and beautifully decorated</p>
+            <p>Includes premium amenities like air conditioning, minibar, and city view</p>
+            <p>Perfect for a luxurious stay</p>
+        </div>
+
+    </div>
+</div>
+
+
+<div class="section">
+    <h2>Contact Us</h2>
+    <p>Gicumbi, Rwanda</p>
+    <p>+250 788 591 968</p>
+    <p>info@kingfisherhotel.com</p>
+</div>
+
+
+<footer>
+    © 2026 Kingfisher Hotel - All Rights Reserved
+</footer>
+
+</body>
+</html>
